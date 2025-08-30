@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Harvey/Kas/Smith Dynasty League</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Segoe UI', sans-serif;
+      color: #fff;
+      background: linear-gradient(rgba(20,20,40,0.8), rgba(20,20,40,0.9)),
+        url('https://images.unsplash.com/photo-1505843271085-dbf5b1c8e8d5?auto=format&fit=crop&w=1500&q=80') no-repeat center center;
+      background-size: cover;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .title {
+      font-size: 2.7rem;
+      font-weight: bold;
+      margin-bottom: 1.2rem;
+      text-shadow: 2px 2px 12px #000;
+      background: rgba(40,40,80,0.92);
+      border-radius: 14px;
+      padding: 1.1rem 2.5rem;
+      z-index: 2;
+    }
+    .chaos-text {
+      position: absolute;
+      top: 35%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #e4002b;
+      text-shadow: 2px 2px 14px #000, 0 0 22px #0e00ff99;
+      background: rgba(0,0,0,0.25);
+      border-radius: 10px;
+      padding: 0.7rem 2.2rem;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .stadium-art {
+      max-width: 650px;
+      width: 100%;
+      height: 320px;
+      margin-bottom: 2rem;
+      border-radius: 18px;
+      box-shadow: 0 4px 36px rgba(0,0,0,0.5);
+      overflow: hidden;
+      background: #222;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+    .stadium-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.80;
+    }
+    .stadium-art .overlay {
+      position: absolute;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, rgba(255,0,0,0.18) 0%, rgba(0,0,255,0.12) 80%, rgba(255,255,0,0.20) 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .stadium-art .action {
+      position: absolute;
+      left: 8%; bottom: 14%;
+      width: 84%;
+      height: 54%;
+      pointer-events: none;
+      z-index: 3;
+      border: 2px solid rgba(255,0,0,0.18);
+      box-shadow: 0 0 40px 10px rgba(255,0,0,0.15), 0 0 24px 6px rgba(0,0,255,0.09);
+      border-radius: 22px;
+    }
+    .countdown {
+      font-size: 2.4rem;
+      font-weight: bold;
+      background: rgba(30,30,50,0.96);
+      border-radius: 12px;
+      padding: 1.2rem 2.5rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 2px 18px rgba(0,0,0,0.35);
+      letter-spacing: 2px;
+      text-align: center;
+      z-index: 2;
+    }
+    .footer {
+      margin-top: 2rem;
+      font-size: 1.1rem;
+      color: #ddd;
+      text-shadow: 1px 1px 4px #000;
+      z-index: 2;
+    }
+    @media (max-width: 700px) {
+      .stadium-art { height: 150px; max-width: 95vw;}
+      .title { font-size: 1.5rem; padding: 0.7rem 1rem; }
+      .countdown { font-size: 1.1rem; padding: 0.7rem 1rem; }
+      .chaos-text { font-size: 1.1rem; padding: 0.4rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="title">Harvey/Kas/Smith Dynasty League</div>
+  <div class="stadium-art">
+    <img src="https://cdn.pixabay.com/photo/2016/11/22/19/01/american-football-1846484_1280.jpg" alt="Football Stadium Fantasy Scene" />
+    <div class="overlay"></div>
+    <div class="action"></div>
+  </div>
+  <div class="chaos-text">7 hours of chaos</div>
+  <div class="countdown" id="countdown-timer">
+    Loading timer...
+  </div>
+  <div class="footer">
+    Fantasy football kickoff at 1pm EST today!<br>
+    Share this link with league members.
+  </div>
+  <script>
+    // 1pm EST = 17:00 UTC (Eastern Daylight Time is UTC-4)
+    // Set target date to today at 17:00 UTC
+    const targetDate = new Date(Date.UTC(2025, 7, 30, 17, 0, 0)); // August is month 7 (zero-based)
+    function updateCountdown() {
+      const now = new Date();
+      const diff = targetDate - now;
+      const timer = document.getElementById('countdown-timer');
+      if (diff > 0) {
+        const hours = Math.floor(diff / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+        timer.textContent = `Kickoff in ${hours}h ${minutes}m ${seconds}s`;
+      } else {
+        timer.textContent = "Draft Started";
+      }
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
